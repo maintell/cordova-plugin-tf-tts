@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+    id="cordova-plugin-chinese-tts"
+    version="1.0.0">
+
+    <name>Chinese TensorFlow TTS</name>
+    <description>离线中文语音合成插件（基于 ChineseTtsTflite）</description>
+    <license>Apache-2.0</license>
+    <repo>https://github.com/maintell/cordova-plugin-tf-tts</repo>
+
+    <js-module src="www/chinesetts.js" name="ChineseTTS">
+        <clobbers target="window.ChineseTTS" />
+    </js-module>
+
+    <!-- Android 配置 -->
+    <platform name="android">
+        <source-file src="src/android/ChineseTTS.java" target-dir="src/com/yourcompany/chinesetts" />
+
+        <!-- 复制所有 Java/Kotlin 源码 -->
+        <source-file src="src/android/com/benjaminwan/chinesettstflite/" target-dir="java/com/benjaminwan/chinesettstflite" />
+
+        <!-- 复制模型到 assets -->
+        <resource-file src="assets/baker_mapper.json" target="app/src/main/assets/baker_mapper.json" />
+        <resource-file src="assets/fastspeech2_quan.tflite" target="app/src/main/assets/fastspeech2_quan.tflite" />
+        <resource-file src="assets/mb_melgan.tflite" target="app/src/main/assets/mb_melgan.tflite" />
+        <!-- 可选 Tacotron -->
+        <!-- <resource-file src="assets/tacotron2_quan.tflite" target="app/src/main/assets/tacotron2_quan.tflite" /> -->
+
+        <!-- 复制 AAR -->
+        <resource-file src="src/android/libs/tensorflow-lite-2.8.0.aar" target="libs/tensorflow-lite-2.8.0.aar" />
+        <resource-file src="src/android/libs/tensorflow-lite-select-tf-ops-2.8.0.aar" target="libs/tensorflow-lite-select-tf-ops-2.8.0.aar" />
+
+        <!-- Gradle 依赖 -->
+        <framework src="src/android/build.gradle" custom="true" type="gradleReference" />
+
+        <!-- noCompress 配置 -->
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+            <application android:usesCleartextTraffic="true" />
+        </edit-config>
+    </platform>
+</plugin>

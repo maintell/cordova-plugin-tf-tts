@@ -1,0 +1,38 @@
+allprojects {
+    repositories {
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.aar'])
+    implementation 'com.orhanobut:logger:2.2.0'
+    implementation 'com.belerweb:pinyin4j:2.5.1'
+    implementation 'com.github.benjaminwan:MoshiUtils:1.0.6'
+    // TensorFlow Lite Support（已排除冲突项）
+    implementation('org.tensorflow:tensorflow-lite-support:0.3.1') {
+        exclude group: 'org.tensorflow', module: 'tensorflow-lite'
+        exclude group: 'org.tensorflow', module: 'tensorflow-lite-api'
+        exclude group: 'org.tensorflow', module: 'tensorflow-lite-select-tf-ops'
+    }
+    // AndroidX 基础（插件需要，Cordova 项目通常已有）
+    implementation 'androidx.core:core-ktx:1.8.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.1'
+
+}
+
+// noCompress 配置（重要！tflite 和 json 不能压缩）
+android {
+    defaultConfig {
+        ndk { abiFilters "armeabi-v7a", "arm64-v8a" }
+    }
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+    aaptOptions {
+        noCompress "tflite", "json"
+    }
+}
